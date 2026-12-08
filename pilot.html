@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>Aula · Pix 试点数据 | tianqinzhan-del</title>
+<style>
+:root{--ink:#122d27;--deep:#103e35;--muted:#4c655e;--green:#14694d;--cream:#f5f5ee;--sand:#fcfcf6;--line:#d4dfd4;--lime:#d6f18c;--warm:#9c462b;--tint:#e6f0e1}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.65 "DM Sans","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:var(--deep);color:white}.top,.hero,main,footer{max-width:1280px;margin:auto;padding-left:clamp(18px,4vw,62px);padding-right:clamp(18px,4vw,62px)}.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;gap:10px;font-size:13px;color:#daebe0;letter-spacing:.04em}.brand{font-weight:800;display:flex;align-items:center;gap:10px}.logo{display:inline-block;width:21px;height:21px;border:3px solid var(--lime);transform:rotate(45deg);border-radius:5px;position:relative}.logo:after{content:"";position:absolute;inset:4px;border:1px solid var(--lime);border-radius:1px}.top span:last-child{font-size:12px}.hero{padding-top:31px;padding-bottom:30px}.hero h1{font-size:clamp(31px,4.2vw,56px);line-height:1.15;margin:0 0 12px;font-weight:780;letter-spacing:-.055em}.hero p{margin:0;color:#d0e1d7;font-size:15px;max-width:780px}main{padding-top:24px;padding-bottom:40px}.cases{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 17px}.cases .context{font-size:13px;color:var(--muted);margin-right:4px}.cases button,summary{cursor:pointer}button{font:inherit}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e2ae42;outline-offset:3px}.cases button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:30px;font-size:13px;padding:6px 14px}.cases button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.cases button:hover{border-color:var(--green)}.cases .mode{margin-left:auto;color:var(--muted);font-size:12px}.kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:0 0 20px}.kpi{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.kpi:first-child{background:var(--lime);border-color:var(--lime)}.kpi p{font-size:13px;color:var(--muted);margin:0}.kpi strong{display:block;font-size:clamp(25px,3vw,41px);line-height:1.42;letter-spacing:-.055em}.kpi small{display:block;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(244px,.82fr) minmax(0,2fr);gap:18px;align-items:start}.panel{background:var(--sand);border-radius:13px;border:1px solid var(--line);padding:clamp(16px,2.3vw,28px);min-width:0}.panels{display:grid;gap:16px;min-width:0}h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.045em;line-height:1.4}h3{font-size:15px;letter-spacing:-.01em}.panel>p,.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:5px 0 15px}.controls{padding-bottom:14px}.controls h2{font-size:21px}.controls details{border-top:1px solid var(--line);padding:13px 0}.controls summary{font-weight:700;font-size:14px}.field{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;line-height:1.45;font-size:13px}.inputbox{display:flex;border:1px solid #bdcfc2;background:#fff;border-radius:7px;width:100px;align-items:center;flex-shrink:0;padding-right:6px;gap:1px}.inputbox input{color:var(--ink);font:inherit;font-weight:700;width:100%;border:0;min-width:0;background:transparent;padding:7px 3px 7px 8px;font-variant-numeric:tabular-nums}.inputbox em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}.inputbox:focus-within{border-color:var(--green)}.inputbox input:invalid{color:var(--warm)}.err{border:1px solid #dcb08b;background:#fff2e2;padding:14px 18px;border-radius:10px;color:#793b23;margin-bottom:14px}.flow{margin:16px 0}.flowrow{display:grid;grid-template-columns:68px minmax(60px,1fr) 58px;align-items:center;gap:12px;margin:12px 0;font-size:13px}.track{background:#e2e6db;border-radius:5px;height:23px;overflow:hidden;display:flex}.seg{height:100%;transition:width .22s ease-out}.cc{background:#5e8073}.px{background:#84b87d}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:baseline;margin-right:5px}.rest{background:#e2e6db}.scroll{overflow:auto}.num{white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}th,td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:650;color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left;padding-left:0}.highlight td{font-weight:750}.callout{background:var(--tint);border-radius:9px;padding:13px 15px;font-size:13px;line-height:1.7;margin-top:15px}.decomp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 8px}.tile{padding:12px;background:#f1f4eb;border-radius:8px}.tile span,.tile small{font-size:12px;line-height:1.5;display:block;color:var(--muted)}.tile b{font-size:20px;display:block;margin:3px 0;color:var(--green);letter-spacing:-.035em}.tile.loss b{color:var(--warm)}details.method{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:13px}.method summary{font-weight:650}.method p{margin:7px 0;color:var(--muted)}.sensitivity{text-align:center;table-layout:fixed}.sensitivity th,.sensitivity td{text-align:center;white-space:normal}.sensitivity th:first-child{width:28%}.sensitivity td{border:3px solid var(--sand);font-weight:700;border-radius:6px}.sensitivity .cellPos{background:#d9ecd8;color:#19583b}.sensitivity .cellNeg{background:#f4e0d2;color:#823d26}.sensitivity .cellZero{background:#edf0e9}.sensitivity .current{outline:2px solid #244d3f;outline-offset:-4px}.note{font-size:12px;color:var(--muted);margin-top:8px}.decision{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px}.decision .panel p,.decision .panel li{font-size:13px;color:var(--muted);margin:6px 0}.decision ul,.decision ol{margin:8px 0;padding-left:20px}.decision li+li{padding-top:3px}.big{font-size:30px;color:var(--ink);font-weight:750;letter-spacing:-.05em}.ref a,footer a{color:var(--green)}.ref{font-size:12px;margin-top:12px;color:var(--muted)}footer{padding-bottom:25px;color:var(--muted);font-size:12px}.negative{color:var(--warm)}[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:235px minmax(0,1fr)}.kpi{padding:15px}.decomp{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:1fr auto;align-items:center}.tile small{grid-column:1/-1}.tile b{font-size:17px;margin:0}}@media(max-width:670px){.hero{padding-top:26px}.layout,.decision{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi:first-child{grid-column:1/-1}.cases .mode{margin-left:0}.decision{gap:12px}.panel{padding:16px}.top{flex-wrap:wrap}.controls details{padding:10px 0}.field{margin-top:8px}.decomp{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{display:block;padding:8px}.tile b{font-size:14px}.flowrow{gap:6px}.legend{gap:7px}}@media(prefers-reduced-motion:reduce){.seg{transition:none}}@media print{body{font-size:10pt}.top,.hero,main,footer{padding:8px}.cases,.controls{display:none}.layout,.decision{display:block}.panel{margin:8px 0;break-inside:avoid}.kpis,.decomp{display:flex}.kpi,.tile{flex:1}header{background:white;color:black}.top,.hero p{color:#333}*{print-color-adjust:exact}}
+
+.phasebar{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;border-bottom:1px solid #c8d5c9;margin-bottom:18px}
+.phasebar button{cursor:pointer;padding:12px 17px;border:0;border-radius:6px 6px 0 0;background:transparent;color:#45645b;font:inherit;font-weight:700}
+.phasebar button[aria-pressed=true]{color:#123d36;background:#e2efdc;box-shadow:inset 0 -3px #176550}
+.report-lead{display:flex;align-items:start;justify-content:space-between;gap:25px;padding:22px 0}.report-lead h2{margin:8px 0;font-size:clamp(22px,3vw,36px);line-height:1.35;color:#173e34}
+.report-lead p{max-width:760px;line-height:1.65}.report-label{font-size:12px;color:#43695c;font-weight:700}.verdict{white-space:nowrap;background:#f7e4ce;color:#773f1e;padding:8px 14px;border-radius:4px;margin-top:26px}
+.readout-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px;margin:18px 0}.readout-grid h3{font-size:16px}.download-link{display:inline-block;padding:9px 13px;background:#e6f2df;color:#17543d;border-radius:4px}
+[hidden]{display:none!important} @media(max-width:760px){.report-lead{display:block}.verdict{display:inline-block;margin-top:4px}.readout-grid{grid-template-columns:1fr}.phasebar button{padding:10px 8px;font-size:13px}}
+
+.folio-nav {background:#f5f5ed;color:#183e35;border-bottom:1px solid #d4ded2;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.folio-nav-inner {max-width:1200px;margin:auto;display:flex;align-items:center;padding:9px 24px;gap:17px;flex-wrap:wrap}
+.folio-nav a {color:#245548;text-decoration:none;font:inherit;letter-spacing:0}.folio-nav a:hover,.folio-nav a:focus-visible{text-decoration:underline}
+.folio-nav a[aria-current]{font-weight:700;color:#112f27}.folio-nav a.folio-name{font-weight:650;margin-right:auto}
+@media(max-width:650px){.folio-nav-inner{gap:7px 13px;padding:8px 14px}.folio-nav a{font-size:12px}.folio-nav a.folio-name{flex-basis:100%}}
+</style><meta name="author" content="tianqinzhan-del"><meta name="description" content="Aula 支付产品案例。巴西直播课的本地支付、退款、创作者结算与试点评估。"></head>
+<body><nav class="folio-nav" aria-label="作品集"><div class="folio-nav-inner"><a class="folio-name" href="https://github.com/tianqinzhan-del">tianqinzhan-del / 产品案例</a><a href="index.html">案例</a><a href="operations.html">订单工作台</a><a href="pilot.html" aria-current="page">试点数据</a><a href="case-study.pdf">方案 PDF</a><a href="reconciliation.zip">对账样本</a></div></nav><header><div class="top"><div class="brand"><i class="logo" aria-hidden="true"></i>Aula / 试点分析</div><span>BRL · 离线情景模拟</span></div>
+<div class="hero"><h1>巴西 Pix 的试点账</h1><p>每月有一万名买家首次结账时，Pix 收费多少还能回本？这里可以修改报价与退款率，也可以直接查阅直播课合成样本的 D+30 结果。</p></div></header>
+<main><nav class="phasebar" aria-label="决策阶段"><button type="button" id="showForecast" aria-pressed="true" aria-controls="forecast">立项前 · 情景测算</button><button type="button" id="showReport" aria-pressed="false" aria-controls="readout">试点后 · 模拟复盘</button></nav><div id="forecast">
+<div class="cases"><span class="context">加载假设</span><button type="button" data-case="base">基准试点</button><button type="button" data-case="migration">高迁移 · 低增量</button><button type="button" data-case="fees">渠道涨价</button><span id="mode" class="mode">全部数值均为设计假设</span></div>
+<p id="error" class="err" role="alert" hidden></p>
+<div class="kpis" aria-live="polite"><div class="kpi"><p>月度净增贡献预测</p><strong id="net">—</strong><small id="netSub">扣除月增量固定成本</small></div><div class="kpi"><p>24h 支付成功率差</p><strong id="lift">—</strong><small id="rates"></small></div><div class="kpi"><p>月度保本流量</p><strong id="be">—</strong><small>合资格独立买家首次结账数</small></div></div>
+<div class="layout">
+<section class="panel controls"><h2>模型输入</h2><p>修改后立即重算。比例以百分数填写，金额以巴西雷亚尔计。</p><div id="inputs"></div></section>
+<div class="panels" id="results">
+<section class="panel"><h2>每万名买家，订单流向哪里？</h2><p>两组各按 10,000 名首次结账买家归一化。对照组只展示卡，试点组同时展示卡与 Pix。首次订单计一次，24h 内重试与换卡支付合并。</p>
+<div class="flow"><div class="flowrow"><b>A 对照组</b><div class="track" aria-hidden="true"><span id="aBar" class="seg cc"></span></div><strong id="aRate"></strong></div>
+<div class="flowrow"><b>B 试点组</b><div class="track" aria-hidden="true"><span id="bCardBar" class="seg cc"></span><span id="bPixBar" class="seg px"></span></div><strong id="bRate"></strong></div><div class="legend"><span><i class="cc"></i>卡成功</span><span><i class="px"></i>Pix 成功</span><span><i class="rest"></i>24h 内未付</span></div></div>
+<div class="scroll"><table><thead><tr><th>每万名买家 · 期望值</th><th>A 对照</th><th>B 试点</th><th>B − A</th></tr></thead><tbody id="table"></tbody></table></div><div class="callout" id="drivers"></div></section>
+<section class="panel"><h2>增长来自哪里？</h2><p>每组仍按一万名买家比较。渠道迁移带来的收益仅计算两种支付方式的单均贡献差。</p>
+<div class="decomp"><div class="tile"><span>新增 Pix 成交</span><b id="addValue"></b><small id="addCalc"></small></div><div class="tile"><span>存量订单改用 Pix</span><b id="migrateValue"></b><small id="migrateCalc"></small></div><div class="tile loss"><span>原卡单流失</span><b id="lostValue"></b><small id="lostCalc"></small></div></div>
+<div class="callout" id="bridge"></div>
+<details class="method"><summary>查看公式与财务口径</summary><p>渠道单均贡献 = 客单价 × (1 − 退款金额率) × 平台佣金率 − 成功收款费 − 渠道其他单均成本。两渠道使用同一客单价和成熟退款金额率，假设退款后佣金同比例冲回，成功收款费不退。卡费建模为该客单价下的单均综合报价，改动客单价时应同步校准。</p>
+<p>Pix 成功数 = 首次结账人数 × 首选 Pix 比例 × 选后最终 Pix 成功率。迁移量 = Pix 成功数 × 原本会刷卡的比例。新增量 = Pix 成功数 − 迁移量。流失量 = 首次结账人数 × 原可刷卡而被新流程流失的比例。B 卡成功数 = A 卡成功数 − 迁移量 − 流失量。换回卡后成功的订单归卡。</p>
+<p>每组变动贡献 = Σ 各渠道成功数 × 渠道单均贡献。月净增贡献 = 每名买家变动贡献差 × 月度合资格流量 − 月度增量固定成本。保本流量 = 月增量固定成本 ÷ 每人变动贡献差，向上取整。</p>
+<p>本页计算平台贡献；创作者应付款属于结算资金。余额示例中单笔 R$100 收款、R$20 退款、R$8 平台佣金、R$1 Pix 费后，创作者应收 R$72，平台净留 R$7。试点模型改用整批订单的平均退款金额率。</p>
+<p>其他单均成本可计入预期争议净损失、出款和客服处理费，基准先置零；固定成本用月度增量账单和排班校准。税费、一次性集成成本与资本成本留待立项现金流评审，签约前须统一财务与 PSP 的费用口径。预算示例：月 1 万人以 1:1 分流时，5,000 人获得新方案，按基准每人贡献差 0.689 和每月固定成本 5,000，试点月净增为 −R$ 1,555。满量六个月可覆盖的一次性投入为 R$ 11,340，仍需扣掉试点净支出。每格按未取整期望值计算，显示值按需四舍五入。</p></details></section>
+<section class="panel"><h2>渠道报价和用户迁移，哪个更敏感？</h2><p>每格显示月净增贡献（R$）。列改变成功 Pix 用户中原可刷卡的比例，行改变每笔成功 Pix 收款费，其他输入保持当前值。</p><div class="scroll"><table class="sensitivity" id="sensitivity"></table></div><div class="note">深框标示当前假设。相互矛盾的流量假设标为“超出可行范围”。</div><div class="callout" id="feeCap"></div></section>
+</div></div>
+<div class="decision"><section class="panel"><h2>分组与观察窗口</h2><p>在展示方式前，以合资格巴西本地买家的稳定匿名 ID 分桶，A/B 各 50%。同一人跨设备、刷新订单仍沿用原组，重复买家只取首次结账。</p>
+<p><span id="sample" class="big">—</span> 名 / 组</p><p id="sampleText"></p>
+<p><b>主指标</b>　24h 内首次订单服务端确认已收款人数 ÷ 随机分组人数。失败、超时及中途离开均计入分母。客户端发起、二维码生成及回调条数只做诊断。</p>
+<p><b>分析约定</b>　先验登记 +2 个百分点最小可检测差异，双侧 α = 5%，功效 80%。固定样本结束后报告两组差值与 95% 区间。每日巡检漏埋点、分流偏差与安全事件，不据短期上涨提前宣胜。</p>
+<p><b>归因界限</b>　随机对照直接估计净增量；单个人原本会不会刷卡无法直接观测。迁移比例是敏感性参数，用历史卡支付与自愿回访辅助解释，并按新老客及设备预先分层。</p>
+<details class="method"><summary>查看样本计算口径</summary><p>设 p₀ 为卡组成功率，p₁ = p₀ + 0.02，p̄ = (p₀ + p₁) / 2。等分组、独立买家的双比例正态近似使用 n = [1.96√(2p̄(1−p̄)) + 0.842√(p₀(1−p₀)+p₁(1−p₁))]² / (p₁−p₀)²，向上取整。样本按主转化指标规划；低频安全事件需逐笔核验。</p></details></section>
+<section class="panel"><h2>扩量条件</h2><ol>
+<li><b>开始前。</b>分析核对分组、首单和终态关联关系；财务与 PSP 回填卡、Pix、退款、出款报价。检查真实基线与近 4 周合资格流量，重新锁定样本和观察窗口。</li>
+<li><b>试点中。</b>运营逐日复核回调与主动查单的收款金额。发现一笔确认重复扣款、重复付款或无依据的资金差额，即暂停相关能力扩量；隔离订单，财务对账后由产品和研发签字恢复。</li>
+<li><b>到期评审。</b>首次订单 D+30 追齐退款、费单、争议及补偿。测算每买家实际贡献差，按独立买家均值与样本方差估计 95% 区间，含零或净增贡献未覆盖月增量固定成本时继续验证。超出 30 天的退款及争议用双方同口径准备金并续作复核。</li>
+<li><b>放量。</b>主指标差值的 95% 区间下限高于零；按月折算的贡献区间下限覆盖月固定成本；临开课场景另需开课前开通率差的 95% 下限高于 −1 个百分点。所有资损工单闭环后逐级扩量。试点每个阶梯均保留应急关闭新 Pix 下单的开关，继续处理在途支付、退款和出款。</li></ol>
+<div class="ref">企业 Pix 费率须依商务合同核实。<a href="https://www.bcb.gov.br/meubc/faqs/p/quanto-a-pessoa-juridica-paga-para-usar-o-pix" rel="noopener" target="_blank">巴西央行企业 Pix 收费说明 ↗</a>　<a href="https://www.stata.com/manuals/pss-2powertwoproportions.pdf" rel="noopener" target="_blank">双比例功效计算方法 ↗</a></div></section></div>
+</div>
+<section id="readout" hidden aria-labelledby="readout-title">
+  <div class="report-lead"><div><span class="report-label">模拟试点复盘　/　独立合成数据</span><h2 id="readout-title">多收了 280 单，少了 185 人按时获得课程权限。</h2><p>场景限定在开课前两小时内首次结账的直播课买家。每组 9,336 人，记录追踪至 D+30。下方读数由固定合成样本产生，与预测模型的参数独立。</p></div>
+  <strong class="verdict">暂缓直播课扩量</strong></div>
+  <div class="kpis"><div class="kpi"><p>24 小时支付成功率差</p><strong>+3.00 pp</strong><small>95% 区间 +1.60 至 +4.39 pp</small></div>
+  <div class="kpi"><p>开课前已开通率差</p><strong>−1.98 pp</strong><small>95% 区间 -3.40 至 -0.57 pp</small></div>
+  <div class="kpi"><p>满量月净增贡献 · D+30 口径</p><strong>−R$ 1,639</strong><small>按月 1 万名合资格买家、固定成本 R$ 5,000</small></div></div>
+  <div class="readout-grid"><section class="panel"><h2>哪一步耽误了开课？</h2><p>每组分母包含全部首次结账买家。以服务端收款生效时间、权益发放时间和课程开始时间划分互斥状态。</p>
+  <div class="scroll"><table><thead><tr><th>每人只计入一行</th><th>仅银行卡 A</th><th>卡 + Pix B</th><th>B − A</th></tr></thead><tbody><tr><td>开课前已收款且已开通</td><td>5,490</td><td>5,305</td><td>-185</td></tr><tr><td>开课前已收款，权益开通超时</td><td>45</td><td>347</td><td>+302</td></tr><tr><td>开课后才收款（24h 内）</td><td>67</td><td>230</td><td>+163</td></tr><tr><td>24h 内未支付</td><td>3,734</td><td>3,454</td><td>-280</td></tr></tbody></table></div>
+  <div class="callout">B 组有 347 人在开课前已付款、开通却晚了，A 组有 45 人。先按订单串联渠道入账、通知到达、入账处理和权益发放四个时间点，再判定延迟来自哪一段。</div></section>
+  <section class="panel"><h2>退款如何改变商业结论？</h2><p>样本中每单 R$100，退款均为整单，平台退回对应佣金并承担原支付费。A 组 112 单退款，B 组 447 单退款。B 组 346 笔退款来自迟开通或迟付款的订单，关联原因仍需查证。</p>
+  <div class="scroll"><table><thead><tr><th>D+30（BRL）</th><th>A 组</th><th>B 组</th></tr></thead><tbody>
+  <tr><td>退款后平台佣金</td><td>54,900</td><td>54,350</td></tr><tr><td>成功收款费</td><td>19,607</td><td>15,919.50</td></tr>
+  <tr class="highlight"><td>佣金扣渠道费</td><td>35,293</td><td>38,430.50</td></tr></tbody></table></div>
+  <p>每名买家变动贡献差约 R$0.3361。按月 1 万人折算后再扣固定成本，净增贡献的近似 95% 区间为 <b>−R$ 2,656 至 −R$ 623</b>。其他单均成本取零，税费及一次性接入投入待实测。</p></section></div>
+  <section class="panel"><h2>下一次发布评审要看什么</h2><div class="readout-grid"><div><h3>先处理已经付款的用户</h3><p>客服按迟开通与迟付款清单逐单联系，提供下一场次或退款选择。研发追踪 347 笔已付迟开通订单，演练回调延迟和权益任务重试。</p></div>
+  <div><h3>修复后用新样本复验</h3><p>临开课场景的预设要求为开课前开通率差的 95% 下限高于 −1 个百分点，并且月净增贡献下限高于零。录播课另设入组人群与履约指标，单独评估。</p></div></div>
+  <details class="method"><summary>复核数据与计算口径</summary><p>CSV 将 18,672 名模拟买家聚合为 11 行，保留支付渠道、履约状态及各行全退人数。每行代表人数互不重叠的一组。比例差采用独立两组正态近似；贡献按买家计入未付 0、付款佣金扣费、全退仅留手续费支出，再按两组均值差和样本方差求区间。金额与区间仅随固定样本而定。</p>
+  <a class="download-link" href="data:text/csv;charset=utf-8,%EF%BB%BFarm%2Cmethod%2Coutcome%2Cfirst_checkout_buyers%2Cfull_refunds_d30%2Cpaid_gross_BRL%2Crefund_BRL%2Cfee_BRL%2Cnet_commission_less_fee_BRL%0D%0AA%2Ccard%2Con_time%2C5490%2C52%2C549000%2C5200%2C19215.0%2C35165.0%0D%0AA%2Ccard%2Clate_grant%2C45%2C27%2C4500%2C2700%2C157.5%2C22.5%0D%0AA%2Ccard%2Clate_payment%2C67%2C33%2C6700%2C3300%2C234.5%2C105.5%0D%0AA%2Cnone%2Cunpaid%2C3734%2C0%2C0%2C0%2C0%2C0%0D%0AB%2Ccard%2Con_time%2C3860%2C70%2C386000%2C7000%2C13510.0%2C24390.0%0D%0AB%2Ccard%2Clate_grant%2C55%2C30%2C5500%2C3000%2C192.5%2C57.5%0D%0AB%2Ccard%2Clate_payment%2C100%2C55%2C10000%2C5500%2C350.0%2C100.0%0D%0AB%2Cpix%2Con_time%2C1445%2C31%2C144500%2C3100%2C1445%2C12695%0D%0AB%2Cpix%2Clate_grant%2C292%2C208%2C29200%2C20800%2C292%2C548%0D%0AB%2Cpix%2Clate_payment%2C130%2C53%2C13000%2C5300%2C130%2C640%0D%0AB%2Cnone%2Cunpaid%2C3454%2C0%2C0%2C0%2C0%2C0%0D%0A" download="Aula_pilot_readout_synthetic.csv">下载合成样本 CSV（11 行） ↓</a></details></section>
+</section></main><footer>Aula · 金额以 BRL 计。预测按输入参数计算，复盘使用固定的合成样本。</footer>
+<script>
+"use strict";
+const N=10000;
+const groups=[
+  ["结账与迁移",[
+    ["baseline","A 组卡支付成功率","%",60,1,97,0.1],["choice","B 组首选 Pix 比例","%",25,0,100,0.1],["completion","选后最终 Pix 成功率","%",80,0,100,0.1],["migration","成功 Pix 中原可刷卡","%",80,0,100,0.1],["lost","原卡单额外流失 / 总买家","%",1,0,100,0.1]]],
+  ["订单经济与渠道费用",[
+    ["ticket","成功订单客单价","R$",100,0.01,100000,0.01],["take","平台佣金 / 退款后 GMV","%",10,0,100,0.1],["refund","D+30 退款金额 / 收款 GMV","%",2,0,100,0.1],["cardFee","卡成功收款费 / 单","R$",3.5,0,10000,0.01],["pixFee","Pix 成功收款费 / 单","R$",1,0,10000,0.01],["cardOther","卡其他变动成本 / 单","R$",0,0,10000,0.01],["pixOther","Pix 其他变动成本 / 单","R$",0,0,10000,0.01]]],
+  ["月度规模与投入",[
+    ["traffic","月合资格首次结账量","人",10000,1,100000000,1],["fixed","月增量固定成本","R$",5000,0,100000000,1]]]];
+const fields=groups.flatMap(group=>group[1]);
+const base=Object.fromEntries(fields.map(f=>[f[0],f[3]]));
+const presets={base:{},migration:{migration:95,lost:2},fees:{pixFee:2.25}};
+const presetsLabel={base:"基准试点",migration:"高迁移 · 低增量",fees:"渠道涨价"};
+const $=id=>document.getElementById(id);
+const format=(v,max=2)=>new Intl.NumberFormat("en-US",{maximumFractionDigits:max}).format(Math.abs(v)<.0000005?0:v);
+const brl=v=>(v<-.0000005?"−":"")+"R$ "+format(Math.abs(v));
+const signed=(v,money=false)=>Math.abs(v)<.0000005?(money?"R$ 0":"0"):(v>0?"+":"−")+(money?"R$ ":"")+format(Math.abs(v));
+function analyze(x){
+  const a=N*x.baseline/100, pix=N*x.choice/100*x.completion/100;
+  const migrated=pix*x.migration/100, added=pix-migrated, lost=N*x.lost/100;
+  if(migrated+lost>a+1e-8)return {error:"迁移与额外流失合计超过 A 组原有卡成功买家，请降低迁移或流失假设。"};
+  if(added>N-a+1e-8)return {error:"新增 Pix 成交超过 A 组未付买家的规模，请调整 Pix 选择率、成功率或迁移比例。"};
+  const card=a-migrated-lost,b=card+pix,commission=x.ticket*(1-x.refund/100)*x.take/100;
+  const mc=commission-x.cardFee-x.cardOther,mp=commission-x.pixFee-x.pixOther;
+  const aVar=a*mc,bVar=card*mc+pix*mp,delta=bVar-aVar,month=delta/N*x.traffic,net=month-x.fixed;
+  const profitPerBuyer=delta/N;
+  const cutoff=profitPerBuyer>1e-12?Math.ceil(x.fixed/profitPerBuyer-1e-9):(Math.abs(profitPerBuyer)<1e-12&&x.fixed===0?0:null);
+  const cap=pix>0?x.pixFee+net/(pix/N*x.traffic):null;
+  return {a,pix,migrated,added,lost,card,b,commission,mc,mp,aVar,bVar,delta,month,net,cutoff,cap};
+}
+function groupSize(baseline){
+  const p=baseline/100,p1=p+.02,avg=(p+p1)/2;
+  return Math.ceil(((1.95996398454*Math.sqrt(2*avg*(1-avg))+.84162123357*Math.sqrt(p*(1-p)+p1*(1-p1)))/.02)**2);
+}
+function initControls(){
+  groups.forEach(([title,group],i)=>{
+    const section=document.createElement("details"); section.open=i===0;
+    const summary=document.createElement("summary"); summary.textContent=title;section.append(summary);
+    group.forEach(([id,label,unit,v,min,max,step])=>{
+      const line=document.createElement("label");line.className="field";line.htmlFor=id;
+      const name=document.createElement("span");name.textContent=label;
+      const box=document.createElement("span");box.className="inputbox";
+      const input=document.createElement("input"); input.type="number";input.required=true;input.id=id;input.value=v;input.min=min;input.max=max;input.step=step;
+      const unitNode=document.createElement("em");unitNode.textContent=unit;box.append(input,unitNode);line.append(name,box);section.append(line);
+      input.addEventListener("input",()=>{setMode(null);render();});
+    });$("inputs").append(section);
+  });
+}
+function setMode(key){
+  document.querySelectorAll("[data-case]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.case===key)));
+  $("mode").textContent=(key?presetsLabel[key]:"自定义")+" · 全部数值均为假设";
+}
+function loadCase(key){
+  const values={...base,...presets[key]};fields.forEach(([id])=>$(id).value=values[id]);setMode(key);render();
+}
+function updateSample(x){
+  if(!Number.isFinite(x.baseline)||!$("baseline").validity.valid||!$("traffic").validity.valid){$("sample").textContent="—";$("sampleText").textContent="需要有效的卡组基线和月度流量。";return;}
+  const n=groupSize(x.baseline),days=Math.ceil(2*n/(x.traffic/30));
+  $("sample").textContent=format(n,0);
+  $("sampleText").textContent="以 "+format(x.baseline)+"% → "+format(x.baseline+2)+"% 规划，共 "+format(2*n,0)+" 人。若每日可纳入约 "+format(x.traffic/30,0)+" 人、全量合资格流量进入 1∶1 随机分组，招募约 "+format(days,0)+" 天；小流量灰度会延长周期。最后入组后再等 24h 看转化，等 30 天复核退款。";
+}
+function clearResults(message){
+  $("error").textContent=message;$("error").hidden=false;$("results").hidden=true;
+  for(const id of ["net","lift","be"])$(id).textContent="—";
+  $("rates").textContent="请检查模型输入";$("netSub").textContent="等待有效参数";
+}
+function dataRow(title,a,b,money=false,highlight=false){
+  const fmt=money?brl:format;
+  return '<tr class="'+(highlight?"highlight":"")+'"><td>'+title+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+signed(b-a,money)+'</td></tr>';
+}
+function drawMatrix(x){
+  const shares=[...new Set([Math.max(0,x.migration-20),x.migration,Math.min(100,x.migration+20)])];
+  const fees=[...new Set([Math.max(0,x.pixFee-0.75),x.pixFee,x.pixFee+1.25])];
+  let html='<thead><tr><th scope="col">Pix 收款费 / 原卡迁移</th>'+shares.map(v=>'<th scope="col">'+format(v)+'%</th>').join("")+'</tr></thead><tbody>';
+  fees.forEach(fee=>{
+    html+='<tr><th scope="row">'+brl(fee)+'</th>';
+    shares.forEach(migration=>{
+      const m=analyze({...x,pixFee:fee,migration});
+      const current=fee===x.pixFee&&migration===x.migration;
+      const css=m.error?"cellZero":m.net>.001?"cellPos":m.net<-.001?"cellNeg":"cellZero";
+      html+='<td class="'+css+(current?' current':'')+'">'+(m.error?"超出可行范围":signed(m.net))+'</td>';
+    });html+='</tr>';
+  });$("sensitivity").innerHTML=html+'</tbody>';
+}
+function render(){
+  const x=Object.fromEntries(fields.map(([id])=>[id,$(id).valueAsNumber]));updateSample(x);
+  const invalid=fields.find(([id])=>!$(id).validity.valid);
+  if(invalid){clearResults("请检查“"+invalid[1]+"”：允许 "+invalid[4]+" 至 "+invalid[5]+"，步长 "+invalid[6]+"。");return;}
+  const m=analyze(x);if(m.error){clearResults(m.error);return;}
+  $("error").hidden=true;$("results").hidden=false;
+  const aRate=m.a/N*100,bRate=m.b/N*100,diff=bRate-aRate;
+  $("net").textContent=signed(m.net,true);$("net").classList.toggle("negative",m.net<0);
+  $("netSub").textContent="按月 "+format(x.traffic)+" 名买家 · 已扣 "+brl(x.fixed);
+  $("lift").textContent=signed(diff)+" pp";$("rates").textContent="A "+format(aRate)+"% → B "+format(bRate)+"%（百分点）";
+  $("be").textContent=m.cutoff===null?"无保本规模":format(m.cutoff,0)+" 人";
+  $("aRate").textContent=format(aRate)+"%";$("bRate").textContent=format(bRate)+"%";
+  $("aBar").style.width=aRate+"%";$("bCardBar").style.width=(m.card/N*100)+"%";$("bPixBar").style.width=(m.pix/N*100)+"%";
+  $("table").innerHTML=dataRow("卡成功单",m.a,m.card)+dataRow("Pix 成功单",0,m.pix)+dataRow("支付成功合计",m.a,m.b,false,true)+
+    dataRow("收款 GMV",m.a*x.ticket,m.b*x.ticket,true)+dataRow("D+30 退款金额",m.a*x.ticket*x.refund/100,m.b*x.ticket*x.refund/100,true)+
+    dataRow("退款后平台佣金",m.a*m.commission,m.b*m.commission,true)+dataRow("渠道费及其他变动成本",m.a*(x.cardFee+x.cardOther),m.card*(x.cardFee+x.cardOther)+m.pix*(x.pixFee+x.pixOther),true)+
+    dataRow("变动贡献",m.aVar,m.bVar,true,true);
+  $("drivers").textContent="B 组预计 "+format(N*x.choice/100)+" 人首选 Pix，"+format(m.pix)+" 人用 Pix 付成。其中 "+format(m.migrated)+" 人原本可刷卡，"+format(m.added)+" 人为新增。另有 "+format(m.lost)+" 名原可刷卡买家因新流程离开，两组合计差 "+signed(m.b-m.a)+" 单。";
+  $("addValue").textContent=signed(m.added*m.mp,true);$("addCalc").textContent=format(m.added)+" 单 × "+brl(m.mp);
+  $("migrateValue").textContent=signed(m.migrated*(m.mp-m.mc),true);$("migrateCalc").textContent=format(m.migrated)+" 单 × "+brl(m.mp-m.mc);
+  $("lostValue").textContent=signed(-m.lost*m.mc,true);$("lostCalc").textContent=format(m.lost)+" 单 × "+brl(-m.mc);
+  $("bridge").textContent="每万名首次结账买家贡献差为 "+signed(m.delta,true)+"。按月度流量折算贡献差 "+signed(m.month,true)+"，扣 "+brl(x.fixed)+" 固定投入后，月净增贡献为 "+signed(m.net,true)+"。";
+  $("feeCap").textContent=m.cap===null?"当前假设下没有 Pix 成功单，调整单笔 Pix 收款费不影响结果。":m.cap<0?"即使免收 Pix 收款费，当前流量与转化也不足以覆盖增量投入。":"按分报价，要使月净增贡献至少为零，每笔成功 Pix 的收款费最高可接受 "+brl(Math.floor(m.cap*100+1e-8)/100)+"。议价时用预测成功量核算固定费、退款费和阶梯报价。";
+  drawMatrix(x);
+}
+initControls();document.querySelectorAll("[data-case]").forEach(btn=>btn.addEventListener("click",()=>loadCase(btn.dataset.case)));loadCase("base");
+</script><script type="module">
+function showReport(active) {
+  document.getElementById("forecast").hidden=active;
+  document.getElementById("readout").hidden=!active;
+  document.getElementById("showReport").setAttribute("aria-pressed",String(active));
+  document.getElementById("showForecast").setAttribute("aria-pressed",String(!active));
+}
+document.getElementById("showReport").addEventListener("click",()=>showReport(true));
+document.getElementById("showForecast").addEventListener("click",()=>showReport(false));
+if(location.hash==="#readout")showReport(true);
+</script></body></html>

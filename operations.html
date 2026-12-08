@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Aula · 订单与创作者结算 | tianqinzhan-del</title>
+<style>
+:root{--ink:#182b34;--sub:#526971;--quiet:#6c8087;--line:#d8e2e1;--white:#fff;--paper:#f1f5f4;--teal:#066655;--mint:#b4f0d5;--night:#102f32;--blue:#2b6092;--amber:#865410;--mono:Consolas,"Courier New",monospace;--serif:Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Inter","Segoe UI","Microsoft YaHei",Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f3a92c;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin:0}button{border:0}a{color:var(--teal)}.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}.rail{position:sticky;top:0;height:100vh;background:#102f32;color:#e8f6ee;display:flex;flex-direction:column;padding:30px 15px 16px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:29px;letter-spacing:-1.8px;line-height:1.2;padding:0 14px}.mark{display:inline-block;width:31px;height:32px;position:relative}.mark:before,.mark:after{content:"";position:absolute;width:12px;height:29px;top:2px;border-radius:3px;background:var(--mint);transform:skewX(-24deg);left:4px}.mark:after{height:16px;top:15px;left:20px;background:#69cda9;transform:skewX(25deg)}.unit{margin:9px 14px 34px;color:#a5c2bc;font-size:12px}.nav{display:grid;gap:4px}.nav button{min-height:46px;background:transparent;text-align:left;padding:0 13px;display:flex;gap:13px;align-items:center;color:#bad0cb;font-size:13px;font-weight:600;border-radius:7px}.nav button:hover,.nav button.active{background:#244d4c;color:#d9fae8}.nav button.active{box-shadow:inset 3px 0 #8de0bb}.nicon{font:normal 18px/1 var(--mono);width:21px;text-align:center;color:#adcac2}.railfoot{margin-top:auto;padding:24px 12px 0;color:#bad0cb;border-top:1px solid #355454;font-size:11px}.railfoot strong{color:white;font-size:13px}.workspace{min-width:0}.toolbar{height:64px;border-bottom:1px solid var(--line);background:#fbfdfc;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(18px,3.5vw,60px);gap:16px;color:var(--sub);font-size:12px}.toolbar strong{color:var(--ink)}.toolbar .sep{padding:0 8px;color:#9caaa7}.right{display:flex;align-items:center;gap:14px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#289171;margin-right:6px}.reset{background:none;border-left:1px solid var(--line);padding:0 0 0 14px;font-size:12px}.wrap{max-width:1380px;margin:auto;padding:27px clamp(18px,3.5vw,60px) 45px}.crumb{color:var(--quiet);font:11px/1.5 var(--mono);letter-spacing:.09em}.head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:5px 0 20px}.head h1{font-size:clamp(26px,3.1vw,41px);letter-spacing:-1.9px;line-height:1.22;font-weight:700}.head p{font-size:13px;color:var(--sub);margin-top:5px}.state,.chip{display:inline-block;border-radius:20px;background:#e9f3ed;color:#226953;font-size:11px;padding:3px 10px;white-space:nowrap;font-weight:650}.amber{background:#f8ebd4;color:#82500c}.blue{background:#e4eef7;color:#285883}.gray{background:#e9edeb;color:#52645f}.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 16px;margin-bottom:17px}.stop{position:relative;display:flex;align-items:center;gap:6px;color:#778780;font-size:12px;font-weight:600}.stop i{width:9px;height:9px;border:1px solid #aabbb2;position:relative;flex:0 0 9px;border-radius:50%;background:#fff}.stop.done,.stop.here{color:#196653}.stop.done i{background:#218367;border-color:#218367}.stop.here i{border:3px solid #218367;box-shadow:0 0 0 3px #deefe5}.stop:not(:last-child):after{content:"";height:1px;background:var(--line);flex:1;margin:0 10px 0 4px}.guide{background:#173f40;border-radius:13px;padding:21px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#f2fff7;position:relative;overflow:hidden}.guide:before{position:absolute;content:"";inset:0 0 0 56%;background:repeating-linear-gradient(132deg,transparent,transparent 20px,rgba(164,238,201,.05) 21px,transparent 22px);pointer-events:none}.guide>*{z-index:1}.guide small{font-size:11px;color:#abd8c7;letter-spacing:1.4px}.guide h2{font-size:21px;margin:2px 0}.guide p{font-size:12px;color:#d1e4da;max-width:640px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 13px;border-radius:6px;border:1px solid #bfcfc7;background:white;font-size:12px;font-weight:650;line-height:1.4}.btn:hover:not(:disabled){background:#ecf4ef}.btn.green{background:var(--teal);color:white;border-color:var(--teal)}.btn.green:hover:not(:disabled){background:#084e43}.btn.lime{color:#173d38;background:var(--mint);border-color:var(--mint);white-space:nowrap}.btn.lime:hover{background:#cdf6e3}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.card,.panel{border:1px solid var(--line);background:white;border-radius:10px}.card{padding:14px 16px}.card small,.label{display:block;font-size:12px;color:var(--sub)}.number{font:600 clamp(19px,2.4vw,32px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:-1.3px;font-variant-numeric:tabular-nums}.card p{color:var(--quiet);font-size:11px}.card:last-child{background:#edf7ef}.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:15px;margin-top:16px}.panel{padding:18px 20px;min-width:0}.panel h2{font-size:17px;letter-spacing:-.4px}.panel h3{font-size:14px}.panel-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:13px}.panel-title small,.muted{color:var(--sub);font-size:12px}.wide{grid-column:1/-1}.row{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:8px 0;border-bottom:1px solid #e9eeeb}.row:last-child{border:0}.row span:first-child{color:var(--sub)}.row b{text-align:right}.money,.id{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}.id{font-size:11px}.row.total{border-top:1px solid var(--line);border-bottom:0;margin-top:6px;font-weight:700}.actionbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:13px}.note{color:#3f6257;background:#eff6f0;border-left:3px solid #9bcab0;padding:9px 12px;margin-top:12px;font-size:12px}.note.warn{border-color:#dfb779;background:#fcf4e7;color:#775622}.note strong{color:inherit}.record{padding:9px 0;border-bottom:1px solid #e8edeb;display:grid;grid-template-columns:69px 1fr;gap:9px;font-size:12px}.record:last-child{border-bottom:0}.record time{color:#59726e;font:11px/1.75 var(--mono)}.record b{display:block;margin:0 0 2px;color:var(--teal)}.links{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e4ebe7}.links:last-child{border:0}.links small{display:block;color:var(--sub);margin-top:3px}.arrow{border:0;background:#edf4ef;border-radius:6px;color:var(--teal);min-width:36px;align-self:center;padding:7px}.compact .record{padding:7px 0}.bars{display:flex;gap:3px;height:12px;background:#ecf1ef;border-radius:4px;overflow:hidden;margin:12px 0 8px}.bars b{background:#247963}.bars b:nth-child(2){background:#9ac3b2}.bars b:nth-child(3){background:#adcde2}.bars b:nth-child(4){background:#e0b781}.legend{display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--sub);font-size:11px}.legend i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:2px}.form{margin-top:12px}.form label{font-weight:600;font-size:12px}.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px}.field input{width:120px;border:1px solid #b9cac0;border-radius:6px;background:white;padding:6px 10px}.tablewrap{overflow-x:auto;margin:10px -2px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:nowrap}th{color:var(--sub);background:#f1f5f2;font-weight:600}th,td{padding:9px;border-bottom:1px solid #e2ebe5}td.num,th.num{text-align:right}.empty{padding:18px 0;color:var(--sub);font-size:12px}.phone{max-width:350px;width:100%;margin:0 auto;border:7px solid #183b37;border-radius:26px;background:#fcfcf8;box-shadow:0 12px 24px #143a2c15;overflow:hidden}.phone-top{padding:9px 18px;font-size:12px;display:flex;justify-content:space-between;color:#294d3c}.poster{background:radial-gradient(circle at 78% 19%,#fbe8ad 0 17%,transparent 17.4%),linear-gradient(135deg,transparent 55%,#bed4b0 55.2% 68%,transparent 68.3%),repeating-linear-gradient(120deg,#166758 0 8px,#1c7060 9px 10px);color:white;padding:22px 20px;min-height:87px;display:flex;align-items:flex-end}.poster strong{font:italic 26px var(--serif);letter-spacing:-.8px}.phone-body{padding:18px;color:#213d30}.phone-body h3{font-size:18px;line-height:1.25}.phone-body small{color:#52675a}.phone-body .amount{font-size:25px;font-weight:700;margin:10px 0}.phone-body .btn{width:100%;margin-top:9px}.phone-body code{display:block;padding:8px;background:#eef2e9;overflow-wrap:anywhere;font-size:11px}.phone-body p{font-size:12px}.aside{display:flex;flex-direction:column;gap:13px}.phone-panel{background:#e8f1ea;border-radius:10px;padding:19px}.feedback{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:min(640px,90vw);background:#102f32;color:white;border:1px solid #386059;border-radius:10px;padding:12px 18px;z-index:4;font-size:13px;box-shadow:0 7px 22px #132e252a;pointer-events:none}.feedback:empty{display:none}.foot{font-size:11px;color:var(--quiet);margin-top:20px;display:flex;justify-content:space-between;gap:12px}.danger{color:var(--amber)}dialog{border:1px solid var(--line);border-radius:12px;padding:22px;max-width:390px;color:var(--ink)}dialog::backdrop{background:#102a2b79}
+@media(min-width:1550px){.rail{padding-left:22px;padding-right:22px}.app{grid-template-columns:235px minmax(0,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:160px minmax(0,1fr)}.rail{padding-left:8px;padding-right:8px}.brand{font-size:27px}.grid{grid-template-columns:1fr 1fr}.wrap{padding:20px}.cards{gap:8px}.card{padding:12px}.guide{padding:17px}.panel{padding:15px}.nav button{padding:0 10px}.unit{font-size:11px}}
+@media(max-width:700px){.app{display:block}.rail{position:static;height:auto;padding:10px 14px;display:block}.brand{font-size:21px;display:inline-flex;padding:0 2px}.mark{transform:scale(.66);transform-origin:left center;width:22px;height:23px}.unit{display:inline;margin:0 0 0 10px}.nav{display:flex;overflow-x:auto;gap:5px;margin-top:7px}.nav button{white-space:nowrap;font-size:12px;min-height:34px;padding:0 9px}.nicon,.railfoot{display:none}.nav button.active{box-shadow:inset 0 -2px #8de0bb}.toolbar{height:42px;padding:0 14px}.toolbar .extra{display:none}.right{gap:8px}.wrap{padding:16px 13px 25px}.head{align-items:flex-start}.head p{font-size:12px}.funnel{padding:10px 8px}.stop{font-size:10px;gap:4px}.stop:not(:last-child):after{margin:0 3px}.guide{align-items:flex-start;flex-wrap:wrap;gap:11px}.guide h2{font-size:18px}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.number{font-size:23px}.foot{display:block}.foot span{display:block}.feedback{bottom:12px;min-width:80vw}.phone-panel{padding:14px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s ease}.panel,.guide{animation:show .18s ease}@keyframes show{from{opacity:.75;transform:translateY(2px)}to{opacity:1;transform:none}}}
+
+.creator-portal{max-width:1050px;margin:0 auto}.creator-banner{border-radius:13px 13px 0 0;background:#193c34;color:white;padding:23px clamp(18px,3vw,39px) 27px}.creator-brand{font:700 22px/1.3 Georgia,serif}.creator-brand span{font:normal 12px/1.5 "Segoe UI",sans-serif;border-left:1px solid #689782;margin-left:9px;padding-left:11px;color:#c6dfce}.creator-banner p{font-size:12px;color:#b5d3c1;margin-top:24px}.creator-lead{display:flex;align-items:center;justify-content:space-between;gap:10px}.creator-lead h2{font:normal clamp(28px,3.5vw,45px)/1.25 Georgia,serif;letter-spacing:-.04em}.creator-order{font:12px var(--mono);color:#cde4d6}.creator-lead+.creator-lead{margin-top:20px;padding-top:16px;border-top:1px solid #476759}.creator-lead small{font-size:12px;color:#cfe5d7}.creator-total{display:block;font:600 clamp(27px,3vw,39px)/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.creator-status{color:#d3f3dd;background:#315c46;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right}.creator-balances{background:#f6faf6;border:1px solid #d7e5db;border-top:0;border-radius:0 0 13px 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0;margin-bottom:16px}.creator-balances div{padding:2px clamp(11px,2.5vw,30px);border-right:1px solid #d6e3d9}.creator-balances div:last-child{border:0}.creator-balances b,.creator-balances small{display:block}.creator-balances b{font-size:18px;font-variant-numeric:tabular-nums}.creator-balances small{color:#486653}.creator-copy,.creator-help{font-size:13px;color:var(--sub);margin-bottom:12px}.creator-help{margin-top:10px}.creator-ledger{margin-top:14px}.creator-ledger .panel-title{flex-wrap:wrap;gap:9px}.creator-portal .row{align-items:baseline}.creator-portal .row b{white-space:nowrap}
+@media(max-width:600px){.creator-banner{padding:16px}.creator-order{font-size:10px}.creator-balances{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.creator-balances div:nth-child(2){border:0}.creator-status{max-width:46%}.creator-portal .panel{min-width:0}.creator-portal table{font-size:11px}.creator-portal th,.creator-portal td{padding:7px 5px}.creator-portal td:first-child{white-space:normal}}
+
+.folio-nav {background:#f5f5ed;color:#183e35;border-bottom:1px solid #d4ded2;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.folio-nav-inner {max-width:1200px;margin:auto;display:flex;align-items:center;padding:9px 24px;gap:17px;flex-wrap:wrap}
+.folio-nav a {color:#245548;text-decoration:none;font:inherit;letter-spacing:0}.folio-nav a:hover,.folio-nav a:focus-visible{text-decoration:underline}
+.folio-nav a[aria-current]{font-weight:700;color:#112f27}.folio-nav a.folio-name{font-weight:650;margin-right:auto}
+@media(max-width:650px){.folio-nav-inner{gap:7px 13px;padding:8px 14px}.folio-nav a{font-size:12px}.folio-nav a.folio-name{flex-basis:100%}}
+</style><meta name="author" content="tianqinzhan-del"><meta name="description" content="Aula 支付产品案例。巴西直播课的本地支付、退款、创作者结算与试点评估。"></head><body><nav class="folio-nav" aria-label="作品集"><div class="folio-nav-inner"><a class="folio-name" href="https://github.com/tianqinzhan-del">tianqinzhan-del / 产品案例</a><a href="index.html">案例</a><a href="operations.html" aria-current="page">订单工作台</a><a href="pilot.html">试点数据</a><a href="case-study.pdf">方案 PDF</a><a href="reconciliation.zip">对账样本</a></div></nav><div class="app"><aside class="rail"><div class="brand"><i class="mark"></i>Aula</div><div class="unit">国际支付解决方案</div><nav class="nav" aria-label="工作台导航" id="nav"></nav><div class="railfoot"><strong>巴西 · BRL</strong><br>本地创作者课程试点</div></aside><main class="workspace"><header class="toolbar"><div><strong>支付运营</strong><span class="sep">/</span>巴西<span class="extra"><span class="sep">/</span>订单 BR-1042</span></div><div class="right"><span><i class="dot"></i>离线模拟</span><button class="reset" data-reset>重置订单</button></div></header><div class="wrap"><div class="crumb">BRAZIL &nbsp;/&nbsp; BRL &nbsp;/&nbsp; BR-1042</div><header class="head"><div><h1 id="title"></h1><p id="subtitle"></p></div><span id="status"></span></header><div id="body"></div><footer class="foot"><span>虚构订单 · 本地订单 · 刷新后重置</span><span>PSP 模拟回执 · 所有资金按 BRL 分记账</span></footer></div></main></div>
+<div class="feedback" role="status" id="msg"></div><dialog id="reset-dialog"><h2>重置订单 BR-1042？</h2><p>当前操作记录会清空，可重新演示整笔订单。</p><div class="actionbar"><button class="btn" data-cancel>继续当前演示</button><button class="btn green" data-confirm>重置订单</button></div></dialog>
+<script>
+"use strict";
+const PRICE = 10000;
+const FEE = 100;
+const cash = v => new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL"}).format(v===0?0:v/100).replace(/\u00a0/g," ");
+function fresh(){
+  return {bankPaid:false,captured:false,replayed:false,refunded:0,pending:0,refundNo:0,feeIssue:false,feeExercised:false,checked:false,due:false,kyb:true,paidOut:0,payout:"ready",closed:false,ticket:false,creatorRequests:[],lines:[],external:[],logs:[{time:"D0 10:00",area:"平台",text:"已为订单 BR-1042 创建 Pix 收款请求。等待学员确认。"}]};
+}
+const feeId="PSP-FEE-1042", captureId="PIX-RCV-1042", payoutId="OUT-1042-01";
+function amounts(s){
+  const gross = s.captured ? PRICE : 0;
+  const commission = Math.round((gross-s.refunded)/10);
+  const due = gross-s.refunded-commission-s.paidOut;
+  const net = commission-(s.captured?FEE:0);
+  const position = s.lines.reduce((sum,row)=>sum+row.cents,0);
+  return {gross,commission,due,net,position};
+}
+function log(s,area,message){
+  const minutes = s.logs.length;
+  s.logs.push({time:(s.due?"D+7 ":"D0 ")+(10+Math.floor(minutes/60))+":"+String(minutes%60).padStart(2,"0"),area,text:message});
+  return message;
+}
+function entry(id,type,cents){return {id,type,cents,currency:"BRL"}}
+function reconcile(s){
+  const keys = new Set([...s.lines,...s.external].map(x=>x.id));
+  return [...keys].map(id=>{
+    const internal=s.lines.find(x=>x.id===id), external=s.external.find(x=>x.id===id);
+    return {id,type:(internal||external).type,internal,external,matched:!!internal&&!!external&&internal.cents===external.cents&&internal.currency===external.currency&&internal.type===external.type};
+  });
+}
+function payoutGate(s){
+  if(!s.captured)return "等待收款确认";
+  if(s.payout==="unknown")return "出款结果待查，请按原请求号查询";
+  if(s.payout==="done")return "该笔出款已确认";
+  if(s.pending)return "退款占款中，请先确认退款回执";
+  if(!s.checked)return "需要在最新交易版本上完成渠道对账";
+  if(!s.kyb)return "创作者身份复核中";
+  if(!s.due)return "等待试点约定的可结算日";
+  if(amounts(s).due<=0)return "创作者应付余额为零";
+  return "";
+}
+function step(s,op,arg){
+  const a=amounts(s);
+  const reject=msg=>({ok:false,message:msg});
+  const done=(area,msg)=>({ok:true,message:log(s,area,msg)});
+  if(s.closed&&op!=="ticket")return reject("此订单已完成结算。售后请转人工复核。");
+  switch(op){
+    case "bank":
+      if(s.bankPaid)return reject("银行已受理此订单。");
+      s.bankPaid=true;
+      s.external.push(entry(captureId,"收款",PRICE),entry(feeId,"渠道手续费",-FEE));
+      return done("PSP","银行已扣款，模拟收款通知延迟。学员端进入确认中。");
+    case "collect":
+      if(!s.bankPaid)return reject("渠道查单返回待支付。");
+      if(s.captured)return reject("该收款已入账。");
+      s.captured=true; s.checked=false;
+      s.lines.push(entry(captureId,"收款",PRICE),entry(feeId,"渠道手续费",-FEE));
+      return done("平台","按原请求查到收款成功，已核对订单号、BRL 与金额，首次开通课程。");
+    case "repeat":
+      if(!s.captured)return reject("需要先确认收款。");
+      s.replayed=true;
+      return done("平台","收到相同支付对象的成功通知。已命中收款唯一键，跳过入账和开课。");
+    case "refund":
+      if(!s.captured||s.payout!=="ready")return reject("该阶段的退款需要转售后复核。");
+      if(s.pending)return reject("上笔退款正在处理中。");
+      if(!Number.isSafeInteger(arg)||arg<=0||arg>PRICE-s.refunded)return reject("请输入正金额，且不得超过剩余可退金额。");
+      s.pending=arg; s.refundNo++; s.checked=false;
+      return done("客服","已锁定退款 "+cash(arg)+"，出款暂停。退款号 RF-1042-"+s.refundNo+"。");
+    case "refundAck":
+      if(!s.pending)return reject("没有待确认退款。");
+      const rf=entry("RF-1042-"+s.refundNo,"退款",-s.pending);
+      s.lines.push(rf);s.external.push({...rf});s.refunded+=s.pending;s.pending=0;s.checked=false;
+      return done("PSP","原路退款已成功，按累计净成交额重算分佣和创作者应付。");
+    case "difference":
+      if(!s.captured||s.feeIssue||s.payout!=="ready")return reject("当前无法注入手续费差异。");
+      s.external.find(x=>x.id===feeId).cents=-150; s.checked=false;s.feeIssue=true;s.feeExercised=true;
+      return done("PSP","导入含异常费率的模拟账单，渠道手续费显示为 "+cash(150)+"。");
+    case "correct":
+      if(!s.feeIssue)return reject("当前没有待更正的渠道手续费。");
+      s.external.find(x=>x.id===feeId).cents=-FEE;s.feeIssue=false;s.checked=false;
+      return done("PSP","渠道核实合同费率并交付更正账单，原账单差异保留在操作记录。");
+    case "check":
+      if(!s.captured||s.pending||s.payout==="unknown")return reject("需先确认在途交易结果。");
+      s.checked=reconcile(s).every(x=>x.matched)&&a.position===a.net+a.due;
+      return done("财务",s.checked?"流水逐笔核对通过。订单资金恒等式成立。":"已生成手续费差异工单，出款冻结。请向渠道核实费率。");
+    case "mature":
+      if(s.due||!s.captured)return reject("当前无需推进结算日。");
+      s.due=true;
+      return done("运营","已推进至模拟可结算日 D+7。合作方已确认本例履约完成。");
+    case "kyb":
+      if(s.payout!=="ready")return reject("出款已受理，无法修改本次付款检查。");
+      s.kyb=!s.kyb;
+      return done("合规",s.kyb?"已收到创作者复核通过结果。":"创作者资料进入复核，暂停发起新出款。");
+    case "payout":
+      const block=payoutGate(s);
+      if(block)return reject(block);
+      s.payout="unknown"; s.checked=false;
+      s.external.push(entry(payoutId,"创作者出款",-a.due));
+      return done("PSP","渠道实际已出款，响应超时。已锁定出款号并禁止二次发起。");
+    case "payoutAck":
+      if(s.payout!=="unknown")return reject("没有待查询出款。");
+      const out=s.external.find(x=>x.id===payoutId);
+      if(!out||out.cents!==-a.due)return reject("渠道出款结果待人工核对。");
+      s.lines.push({...out});s.paidOut=-out.cents;s.payout="done";s.checked=false;
+      return done("财务","按原出款号查得成功回执，创作者应付已结清。");
+    case "close":
+      if(!s.captured||s.pending||!s.checked||a.due!==0||s.payout==="unknown")return reject("资金未结清或尚未完成最终对账。");
+      s.closed=true;
+      return done("财务","内部流水与渠道账单逐笔一致，订单已归档。");
+    case "ticket":
+      if(s.ticket||s.payout!=="done"||s.refunded===PRICE)return reject("当前没有可受理的结算后售后请求。");
+      s.ticket=true;
+      return done("客服","已建结算后售后工单。客服复核权益，财务核定垫付及后续追偿后再发起退款。");
+    default:return reject("未知操作");
+  }
+}
+function nextStep(s){
+  if(!s.bankPaid)return ["bank","模拟学员付款","银行已扣款、平台暂未收到通知时，学员应该看到什么？"];
+  if(!s.captured)return ["collect","查询收款结果","用原收款号向 PSP 查单，避免让已扣款学员再次支付。"];
+  if(!s.replayed)return ["repeat","重放成功通知","让迟到的通知到达，检验是否重复开课或入账。"];
+  if(s.pending)return ["refundAck","确认原路退款","在退款结果明确前，运营无法将这笔款结算给创作者。"];
+  if(!s.refunded&&s.payout==="ready")return ["refund","申请 R$ 20 部分退款","假设课程临时缩短，客服经审核后按协商金额退还部分学费。"];
+  if(s.payout==="unknown")return ["payoutAck","按原单查询出款","PSP 响应超时，使用同一出款号确认最终状态。"];
+  if(!s.feeExercised&&s.payout==="ready")return ["difference","载入异常渠道账单","模拟渠道多扣 R$ 0,50，检查结算时能否拦住异常。"];
+  if(s.feeIssue){
+    if(s.logs.at(-1).text.includes("差异工单"))return ["correct","载入更正账单","渠道核实费率并更正原账单，财务保留差异处理记录。"];
+    return ["check","核对渠道账单","按唯一流水号、币种、类型和金额匹配双方记录。"];
+  }
+  if(!s.checked)return ["check","逐笔对账","对照最新渠道账单，同时检查资金恒等式。"];
+  if(!amounts(s).due)return ["close","结清并归档","已无待付余额，可归档订单并保留完整审计记录。"];
+  if(!s.kyb)return ["kyb","接收复核通过结果","创作者资料检查完成后，解除出款限制。"];
+  if(!s.due)return ["mature","推进至可结算日","本试点假设订单已履约，按合同约定在 D+7 起结算。"];
+  return ["payout","发起创作者出款","按净成交金额分佣，将创作者应付通过 PSP 付至其本地账户。"];
+}
+
+</script><script>
+function statementFor(s){
+  const a=amounts(s);
+  const earned=a.due+s.paidOut;
+  const available=s.payout==="ready" && !payoutGate(s) ? a.due : 0;
+  const transit=s.payout==="unknown" ? a.due : 0;
+  const held=a.due-available-transit;
+  let label, explanation, topic, reference="BR-1042";
+  if(!s.captured){
+    label=s.bankPaid?"Pagamento em confirmação":"Aguardando pagamento";
+    explanation=s.bankPaid?"A Aula está consultando o pagamento original. A venda aparecerá após a confirmação.":"O extrato será atualizado assim que o pagamento for confirmado.";
+    topic="Pagamento da venda";
+  }else if(s.payout==="done"){
+    label="Repasse confirmado pelo parceiro";explanation="O parceiro confirmou a execução da transferência. Confira o crédito no extrato da conta cadastrada usando a referência do repasse.";
+    topic="Localizar crédito";reference=payoutId;
+  }else if(s.payout==="unknown"){
+    label="Repasse em processamento";explanation="A transferência foi enviada. A Aula está verificando o resultado com o parceiro pelo mesmo identificador.";
+    topic="Acompanhar repasse";reference=payoutId;
+  }else if(!earned){
+    label="Venda reembolsada";explanation="O valor integral foi devolvido. A comissão foi estornada e o saldo desta venda está zerado.";
+    topic="Conferir reembolso";reference="RF-1042-"+s.refundNo;
+  }else if(s.pending){
+    label="Reembolso em processamento";explanation="Há um reembolso de "+cash(s.pending)+" em andamento. O repasse da venda fica retido até a confirmação.";
+    topic="Acompanhar reembolso";reference="RF-1042-"+s.refundNo;
+  }else if(!s.kyb){
+    label="Cadastro em revisão";explanation="O repasse aguarda a conclusão da verificação cadastral.";
+    topic="Revisão cadastral";
+  }else if(s.feeIssue || (s.due && !s.checked)){
+    label="Em conferência";explanation="A Aula está conferindo o extrato do parceiro. O valor da tarifa Pix é assumido pela plataforma.";
+    topic="Conferência do repasse";
+  }else if(available>0){
+    label="Disponível para repasse";explanation="A venda foi conciliada e cumpriu o prazo de liberação. O valor pode ser enviado à conta cadastrada.";
+    topic="Prazo do repasse";
+  }else{
+    label="A liberar";explanation="Prazo desta simulação: a partir de D+7, após a realização da aula, a conciliação e a verificação do cadastro.";
+    topic="Prazo de liberação";
+  }
+  return {earned,available,transit,held,paid:s.paidOut,label,explanation,topic,reference};
+}
+function creatorMovements(s){
+  const rows=[];
+  let netSale=0;
+  for(const item of s.lines){
+    const add=(name,value)=>rows.push({reference:item.id,name,value});
+    if(item.type==="收款" || item.type==="退款"){
+      add(item.type==="收款"?"Venda confirmada":"Reembolso confirmado",item.cents);
+      const oldCommission=Math.round(netSale/10);
+      netSale+=item.cents;
+      const commissionChange=oldCommission-Math.round(netSale/10);
+      if(commissionChange!==0)add(commissionChange<0?"Comissão da Aula":"Estorno de comissão",commissionChange);
+    }else if(item.type==="渠道手续费"){
+      add("Tarifa Pix coberta pela Aula",0);
+    }else if(item.type==="创作者出款"){
+      add("Repasse confirmado",item.cents);
+    }
+  }
+  return rows;
+}
+function creatorCsv(s){
+  const st=statementFor(s);
+  const numeric=cents=>(cents/100).toFixed(2).replace(".",",");
+  const header=["Pedido","Criadora","Situação do repasse","Seção","Descrição","Referência","Moeda","Valor"];
+  const entries=creatorMovements(s).map(r=>["Movimentação",r.name,r.reference,r.value]);
+  for(const [name,reference,cents] of [
+    ["A liberar",st.reference,st.held],["Disponível para repasse","BR-1042",st.available],
+    ["Em processamento",st.transit?payoutId:"BR-1042",st.transit],["Pago",st.paid?payoutId:"BR-1042",st.paid]
+  ]) entries.push(["Posição atual",name,reference,cents]);
+  const rows=[header,...entries.map(([kind,desc,ref,v])=>["BR-1042","Lia Costa",st.label,kind,desc,ref,"BRL",numeric(v)])];
+  return "\uFEFF"+rows.map(cells=>cells.map(c=>'"'+c.replaceAll('"','""')+'"').join(";")).join("\r\n")+"\r\n";
+}
+function downloadCreatorCsv(){
+  const url=URL.createObjectURL(new Blob([creatorCsv(state)],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=url;link.download="Aula_Extrato_BR-1042.csv";document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function supportForCreator(s){
+  const st=statementFor(s), key=st.topic+"|"+st.reference;
+  const existing=s.creatorRequests.find(r=>r.key===key);
+  if(existing)return existing;
+  const ticket={key,id:"AT-1042-"+String(s.creatorRequests.length+1).padStart(2,"0"),reference:st.reference,topic:st.topic};
+  s.creatorRequests.push(ticket);
+  log(s,"客服","创作者提出结算查询，工单 "+ticket.id+"，关联 "+st.reference+"（"+st.topic+"）。");
+  return ticket;
+}
+function creator(){
+  const s=state,a=amounts(s),st=statementFor(s),moves=creatorMovements(s);
+  const fmt=v=>(v>0?"+":"")+cash(v);
+  const balances=[["A liberar",st.held],["Disponível",st.available],["Em processamento",st.transit],["Pago",st.paid]];
+  const tickets=s.creatorRequests.filter(r=>r.key===st.topic+"|"+st.reference);
+  const ref=tickets.length?tickets[0].id:"";
+  let explanation;
+  if(!s.captured) explanation="Após a confirmação da venda, você verá aqui o preço, os reembolsos e a comissão.";
+  else explanation="Da venda de "+cash(a.gross)+", "+cash(s.refunded)+" foram reembolsados. Sobre os "+cash(a.gross-s.refunded)+" restantes, a comissão de 10% totaliza "+cash(a.commission)+". A sua parte é "+cash(st.earned)+".";
+  const list=moves.length?moves.map(r=>'<tr><td>'+r.name+'</td><td class="id">'+r.reference+'</td><td class="num money">'+fmt(r.value)+'</td></tr>').join(""):'<tr><td colspan="3">Aguardando a primeira movimentação confirmada.</td></tr>';
+  return '<article class="creator-portal" lang="pt-BR"><div class="creator-banner"><div class="creator-brand">Aula <span>Área da criadora</span></div><p>Lia Costa · Laboratório de composição</p><div class="creator-lead"><h2>Extrato da venda</h2><span class="creator-order">BR-1042</span></div><div class="creator-lead"><div><small>Sua parte nesta venda</small><b class="creator-total">'+cash(st.earned)+'</b></div><span class="creator-status">'+st.label+'</span></div></div>'+
+    '<div class="creator-balances">'+balances.map(([name,v])=>'<div><small>'+name+'</small><b>'+cash(v)+'</b></div>').join("")+'</div>'+
+    '<div class="grid">'+panel("Como o valor foi calculado?","",'<p class="creator-copy">'+explanation+'</p>'+row("Preço recebido",cash(a.gross),true)+row("Reembolsos confirmados",cash(-s.refunded),true)+row("Comissão da Aula",cash(-a.commission),true)+row("Tarifa Pix descontada da sua parte",cash(0),true)+row("Sua parte",cash(st.earned),true))+
+    panel("Acompanhe o repasse","",'<p class="creator-copy">'+st.explanation+'</p>'+row("Pedido","BR-1042")+row("Referência",st.reference)+row("Moeda","BRL")+'<div class="actionbar"><button class="btn" data-creator-help '+(ref?'disabled':'')+'>'+(ref?'Atendimento aberto':'Solicitar ajuda')+'</button></div><p class="creator-help" role="status">'+(ref?'Protocolo '+ref+' · '+st.topic+'.':'O pedido e a referência acompanham a solicitação. Atendimento simulado nesta sessão.')+'</p>')+'</div>'+
+    '<section class="panel creator-ledger"><div class="panel-title"><h2>Movimentações confirmadas</h2><button class="btn green" data-creator-csv>Baixar extrato CSV ↓</button></div><p class="creator-copy">Valores creditados ou debitados do saldo desta venda. A coluna de referência permite conferir cada lançamento.</p><div class="tablewrap"><table><thead><tr><th>Descrição</th><th>Referência</th><th class="num">Valor (BRL)</th></tr></thead><tbody>'+list+'</tbody></table></div>'+row("Saldo a repassar",cash(a.due),true)+'</section></article>';
+}
+
+let state=fresh(),view="overview",timer,refundDraft="20.00";
+const pages={overview:["▦","订单总览","从学员付款到渠道确认出款，追踪同一笔课程订单。"],buyer:["▣","学员收银台","左侧为本地化结账体验，渠道控制台可模拟通知延迟和查单。"],creator:["▤","创作者结算单","葡语创作者门户展示净收入、结算可用性、出款参考号与逐笔可下载明细。"],settle:["⇄","退款与结算","确认退款权利、履约和创作者资格，再释放可结算余额。"],recon:["≡","渠道对账","按交易唯一编号核对内部流水与模拟 PSP 账单。"],audit:["◷","操作记录","按事件逆序查看买家、运营、渠道和财务的动作。"]};
+const el=id=>document.getElementById(id);
+const tag=(t,c="")=>'<span class="chip '+c+'">'+t+'</span>';
+const btn=(text,op,enabled=true,klass="",title="")=>'<button class="btn '+klass+'" data-op="'+op+'" '+(enabled?'':'disabled')+' title="'+title+'">'+text+'</button>';
+const go=(text,page)=>'<button class="btn" data-view="'+page+'">'+text+' ↗</button>';
+const row=(k,v,money=false)=>'<div class="row"><span>'+k+'</span><b class="'+(money?'money':'')+'">'+v+'</b></div>';
+const note=(txt,warn=false)=>'<div class="note '+(warn?'warn':'')+'">'+txt+'</div>';
+const panel=(title,aside,body,extra="")=>'<section class="panel '+extra+'"><div class="panel-title"><h2>'+title+'</h2>'+aside+'</div>'+body+'</section>';
+const recList=(limit=Infinity)=>state.logs.slice(-limit).reverse().map(r=>'<div class="record"><time>'+r.time+'</time><div><b>'+r.area+'</b>'+r.text+'</div></div>').join("");
+function status(){
+  if(state.closed)return tag("已归档");
+  if(state.payout==="unknown")return tag("出款结果待查","amber");
+  if(state.payout==="done")return tag("待最终对账","blue");
+  if(state.feeIssue)return tag("渠道账单待核","amber");
+  if(state.pending)return tag("退款处理中","amber");
+  if(state.captured)return state.refunded===PRICE?tag("已全额退款"):state.refunded?tag("已部分退款"):tag("已收款");
+  return state.bankPaid?tag("扣款结果确认中","amber"):tag("等待学员支付","blue");
+}
+function trail(){
+  const s=state, index=s.closed?5:s.payout==="done"?4:s.due||s.payout==="unknown"?3:s.captured?2:s.bankPaid?1:0;
+  return '<div class="funnel" aria-label="订单进度">'+["创建收款","收款确认","退款与分账","出款","结清"].map((t,i)=>'<span class="stop '+(i<index?'done':i===index?'here':'')+'"><i></i>'+t+'</span>').join("")+'</div>';
+}
+function guide(){
+  if(state.closed)return '<section class="guide"><div><small>处理结果</small><h2>订单资金已结清</h2><p>打开创作者结算单，核对净收入、出款参考号与可下载明细。</p></div>'+go("打开创作者结算单","creator")+'</section>';
+  const [op,label,desc]=nextStep(state);
+  return '<section class="guide"><div><small>当前操作</small><h2>'+label+'</h2><p>'+desc+'</p></div><button class="btn lime" data-guide="'+op+'">执行操作</button></section>';
+}
+function kpis(){
+  const a=amounts(state);
+  return '<div class="cards">'+[
+    ["累计收款",a.gross,"订单面额 "+cash(PRICE)],["已退学员",state.refunded,state.pending?"处理中 "+cash(state.pending):"原路退回 Pix"],["待付创作者",a.due,"已付 "+cash(state.paidOut)],["平台净额",a.net,"净佣金扣除渠道手续费"]
+  ].map(([k,v,detail])=>'<div class="card"><small>'+k+'</small><div class="number">'+cash(v)+'</div><p>'+detail+'</p></div>').join("")+'</div>';
+}
+function overview(){
+  const s=state,a=amounts(s);
+  const split=[["创作者",a.due+s.paidOut,"#247963"],["平台净额",Math.max(0,a.net),"#9ac3b2"],["已退款",s.refunded,"#adcde2"],["渠道费",s.captured?FEE:0,"#e0b781"]];
+  const bars='<div class="bars" aria-label="收款资金构成">'+split.map(x=>'<b style="flex:'+x[1]+'"></b>').join("")+'</div><div class="legend">'+split.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+'</span>').join("")+'</div>';
+  return trail()+guide()+kpis()+'<div class="grid">'+
+    panel("资金分配",'<small>订单级 · BRL</small>',row("课程成交价",cash(PRICE),true)+row("净成交额",cash(a.gross-s.refunded),true)+row("平台佣金 · 净成交额 × 10%",cash(a.commission),true)+row("创作者累计应得",cash(a.due+s.paidOut),true)+(a.net>=0?bars:note("全额退款后平台承担渠道费，本单净额为负。",true)))+
+    panel("订单详情",'<small class="id">BR-1042</small>',row("课程","Laboratório de composição")+row("创作者","Lia Costa · 巴西")+row("学员付款方式","Pix · BRL")+row("课程访问",!s.captured?"待开通":s.refunded===PRICE?"已收回":"已开通")+'<div class="actionbar">'+go("查看学员端","buyer")+go("查看创作者结算单","creator")+'</div>')+
+    panel("运营操作","",[
+    ["buyer","学员收银台","模拟付款和延迟通知，查看课程访问状态。"],["creator","创作者结算单","以 Lia Costa 的身份核对结算时间、收入构成与出款参考号。"],["settle","退款与创作者出款","生成退款请求、确认资格、检查出款门槛。"],["recon","渠道对账","按同一笔订单逐条比对两侧流水。"]].map(x=>'<div class="links"><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div><button class="arrow" aria-label="打开'+x[1]+'" data-view="'+x[0]+'">→</button></div>').join(""))+
+    panel("最近事件",go("查看全部","audit"),'<div class="compact">'+recList(3)+'</div>')+'</div>';
+}
+function buyer(){
+  const s=state;
+  let heading,desc,action;
+  if(!s.bankPaid){heading="Pague com Pix";desc="Use o código de simulação abaixo para experimentar o pagamento.";action='<code>SIMULACAO-SEM-VALOR-1042</code>'+btn("Simular pagamento","bank",true,"green");}
+  else if(!s.captured){heading="Confirmando pagamento";desc="Recebemos sua solicitação. Aguarde a confirmação antes de tentar novamente.";action=btn("Verificar pagamento","collect",true,"green");}
+  else if(s.pending){heading="Reembolso em análise";desc="Valor solicitado: "+cash(s.pending)+". Acompanhe a confirmação por aqui.";action='<small>Acesso ao curso disponível.</small>';}
+  else if(s.refunded===PRICE){heading="Pagamento reembolsado";desc="O valor de "+cash(PRICE)+" foi devolvido à forma de pagamento original.";action='<small>Acesso ao curso encerrado.</small>';}
+  else {heading=s.refunded?"Reembolso parcial concluído":"Pagamento confirmado";desc=s.refunded?"Reembolso de "+cash(s.refunded)+" via Pix. Seu acesso ao curso continua ativo.":"Seu acesso ao curso está disponível.";action='<small>✓ Acesso ao curso liberado</small>';}
+  const phone='<div class="phone-panel"><div class="phone" lang="pt-BR"><div class="phone-top"><strong>Aula</strong><span>Simulação</span></div><div class="poster"><strong>Forma &amp; cor</strong></div><div class="phone-body"><small>Aula ao vivo · Lia Costa</small><h3>Laboratório de composição</h3><div class="amount">'+cash(PRICE)+'</div><hr style="border:0;border-top:1px solid #d7e4d9;margin:14px 0"><h3>'+heading+'</h3><p style="margin:8px 0">'+desc+'</p>'+action+'<p style="margin-top:14px;color:#627469">Pedido BR-1042 · ambiente de teste</p></div></div></div>';
+  return '<div class="grid">'+phone+'<div class="aside">'+panel("收款控制台",tag("模拟 PSP","gray"),row("银行端",s.bankPaid?"已扣款":"待支付")+row("平台收款",s.captured?"已记账":s.bankPaid?"结果待确认":"待支付")+row("首次开课",s.captured?"已执行 1 次":"尚未执行")+'<div class="actionbar">'+btn("模拟学员付款","bank",!s.bankPaid)+btn("向渠道查单","collect",s.bankPaid&&!s.captured,"green")+btn("重放成功通知","repeat",s.captured&&!s.closed)+'</div>'+note("收款确认以已校验的渠道结果为准。付款页面返回、重复通知和页面刷新均不能触发第二次开课。"))+panel("学员体验","",'<p class="muted">扣款待查时保留原订单，学员可点击 “Verificar pagamento” 查询。部分退款后保留课程访问，全额退款后回收权益。</p><div class="actionbar">'+go("办理售后与结算","settle")+'</div>')+'</div></div>';
+}
+function settle(){
+  const s=state,a=amounts(s),stage=s.payout==="ready"?"待发起":s.payout==="unknown"?"在途 · 待原单查证":"渠道确认出款";
+  const canRefund=s.captured&&!s.closed&&!s.pending&&s.payout==="ready"&&s.refunded<PRICE;
+  const form='<div class="form"><label for="refund-input">本次退款金额（BRL）</label><div class="field"><input id="refund-input" type="text" inputmode="decimal" value="'+refundDraft+'" autocomplete="off" '+(canRefund?'':'disabled')+'>'+btn("申请原路退款","refund",canRefund)+btn("确认退款回执","refundAck",!!s.pending,"green")+'</div></div>';
+  return '<div class="grid">'+panel("原路退款",tag(s.pending?"退款处理中":s.refunded?"已有退款":"客服操作",s.pending?"amber":"gray"),row("原单已收",cash(a.gross),true)+row("累计成功退款",cash(s.refunded),true)+row("处理中占款",cash(s.pending),true)+row("可再申请额度",cash(a.gross-s.refunded-s.pending),true)+form+note("本单按课程服务差额协商退还 R$ 20,00。提交后锁定出款，成功回执到达后重算分佣。"))+
+  panel("创作者结算",tag(stage,s.payout==="unknown"?"amber":"blue"),row("创作者","Lia Costa")+row("应付余额",cash(a.due),true)+row("结算资格",s.kyb?"身份复核通过":"复核待审")+row("履约与账期",s.due?"履约完成 · D+7":"未到模拟可结算日")+row("最新对账",s.checked?"已通过":s.feeIssue?"账单有差异":"待核对")+'<div class="actionbar">'+btn(s.kyb?"模拟资料复核":"确认复核通过","kyb",s.payout==="ready"&&!s.closed)+btn("推进至 D+7","mature",s.captured&&!s.due&&!s.closed)+btn("发起创作者出款","payout",!payoutGate(s)&&!s.closed,"green")+btn("按原单查出款","payoutAck",s.payout==="unknown","green")+'</div>'+note(s.closed?"订单已结清。":payoutGate(s)||"所有出款门槛已通过。",!!payoutGate(s)&&!s.closed))+
+  panel("结算后的退款请求",s.ticket?tag("工单已创建","amber"):"",'<p class="muted">已付款给创作者的订单，需要复核课程权益、可用准备金和追偿方式。工单不会直接扣减已确认出款金额。</p><div class="actionbar">'+btn(s.ticket?"售后工单已创建":"转人工售后复核","ticket",s.payout==="done"&&!s.ticket&&s.refunded<PRICE)+'</div>',"wide")+'</div>';
+}
+function recon(){
+  const s=state,a=amounts(s),rs=reconcile(s),channel=s.external.reduce((sum,x)=>sum+x.cents,0);
+  const tab=rs.length?'<div class="tablewrap"><table><thead><tr><th>唯一流水号</th><th>类型</th><th class="num">内部 / BRL</th><th class="num">渠道 / BRL</th><th>匹配</th></tr></thead><tbody>'+rs.map(x=>'<tr><td class="id">'+x.id+'</td><td>'+x.type+'</td><td class="num money">'+(x.internal?cash(x.internal.cents):'—')+'</td><td class="num money">'+(x.external?cash(x.external.cents):'—')+'</td><td>'+tag(x.matched?"一致":"差异",x.matched?"":"amber")+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">渠道尚未产生流水。模拟学员付款后，收款和手续费会出现在这里。</p>';
+  return '<div class="grid">'+panel("收支逐笔核对",s.checked?tag("最新版本核对通过"):tag("最新版本待核","amber"),tab+'<div class="actionbar">'+btn("载入手续费差异","difference",s.captured&&!s.feeIssue&&s.payout==="ready"&&!s.closed)+btn("逐笔对账","check",s.captured&&!s.pending&&s.payout!=="unknown"&&!s.closed,"green")+btn("载入渠道更正账单","correct",s.feeIssue)+btn("结清归档","close",s.captured&&!s.closed&&s.checked&&!a.due)+'</div>'+note("按流水号匹配币种、类型与带方向金额。流水行的即时比较供核查；财务执行对账后才可解锁出款。"),"wide")+
+  panel("渠道差异",'<small>渠道减内部</small>',row("内部净变动",cash(a.position),true)+row("渠道净变动",cash(channel),true)+row("待解释差额",cash(channel-a.position),true)+(s.feeIssue?note("渠道费用为 R$ 1,50，内部按合同预期 R$ 1,00。冻结本单出款并向渠道核实，多扣的 R$ 0,50 由渠道更正。",true):note("模拟 PSP 账单单独记录实际收支，回调延迟时两侧可能短暂不一致。")))+
+  panel("资金恒等式",tag(a.position!==a.due+a.net?"内账失衡":channel!==a.position?"内外账有差异":"金额一致",a.position!==a.due+a.net||channel!==a.position?"amber":""),row("平台内账净变动",cash(a.position),true)+row("创作者待付",cash(a.due),true)+row("平台净额",cash(a.net),true)+row("渠道账单净变动",cash(channel),true)+row("渠道减内账",cash(channel-a.position),true)+note(s.feeIssue?"手续费差异尚未解释，本单暂停出款。":s.payout==="unknown"?"出款已受理，内部按在途跟踪。请用原出款号查询，再按结果更新内账。":!s.captured&&s.bankPaid?"渠道已扣款，平台正在等待收款确认。":"平台内账净变动 = 创作者待付 + 平台净额。财务在每笔流水与渠道匹配后放行。",s.feeIssue||s.payout==="unknown"))+'</div>';
+}
+function render(){
+  el("nav").innerHTML=Object.entries(pages).map(([k,p])=>'<button data-view="'+k+'" '+(view===k?'class="active" aria-current="page"':'')+'><i class="nicon" aria-hidden="true">'+p[0]+'</i>'+p[1]+'</button>').join("");
+  el("title").textContent=view==="overview"?"订单资金工作台":pages[view][1];
+  el("subtitle").textContent=pages[view][2];el("status").innerHTML=status();
+  if(view==="overview")el("body").innerHTML=overview();
+  else if(view==="buyer")el("body").innerHTML=buyer();
+  else if(view==="creator")el("body").innerHTML=creator();
+  else if(view==="settle")el("body").innerHTML=settle();
+  else if(view==="recon")el("body").innerHTML=recon();
+  else el("body").innerHTML=panel("全量事件",tag(state.logs.length+" 条","gray"),recList());
+}
+function notice(msg){const box=el("msg");clearTimeout(timer);box.textContent=msg;timer=setTimeout(()=>{box.textContent=""},4200);}
+function parseCents(value){
+  const normalized=String(value).trim().replace(",",".");
+  if(!/^\d{1,5}(\.\d{1,2})?$/.test(normalized))return NaN;
+  const [whole,fraction=""]=normalized.split(".");
+  return Number(whole)*100+Number(fraction.padEnd(2,"0"));
+}
+document.addEventListener("input",ev=>{
+  if(ev.target.id==="refund-input")refundDraft=ev.target.value.replace(/[^0-9.,]/g,"").slice(0,12);
+});
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;
+  if(b.hasAttribute("data-reset")){el("reset-dialog").showModal();return}
+  if(b.hasAttribute("data-cancel")){el("reset-dialog").close();return}
+  if(b.hasAttribute("data-confirm")){el("reset-dialog").close();state=fresh();view="overview";refundDraft="20.00";render();notice("已重置订单。");window.scrollTo(0,0);return}
+  if(b.hasAttribute("data-creator-csv")){downloadCreatorCsv();return}
+  if(b.hasAttribute("data-creator-help")){supportForCreator(state);render();return}
+  if(b.dataset.view){view=b.dataset.view;render();window.scrollTo(0,0);return}
+  const op=b.dataset.guide||b.dataset.op;
+  if(!op)return;
+  const amount=b.dataset.guide?2000:parseCents(el("refund-input")?el("refund-input").value:refundDraft);
+  const r=step(state,op,amount);notice(r.message);render();
+});
+render();
+
+</script></body></html>
